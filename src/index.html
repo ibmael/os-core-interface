@@ -2,13 +2,88 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>OS_CORE // ULTRA-PREMIUM 3D PORTFOLIO</title>
+  <title>Ibrahim Elghandour, front-end developer in Riyadh</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/png" href="favicon.png">
+  <meta name="description" content="Ibrahim Elghandour is a front-end developer in Riyadh who builds Angular and React apps in Arabic and English.">
+  <meta name="theme-color" content="#dfe6ee">
+  <!-- Link previews need full addresses. Change them if the site moves. -->
+  <meta property="og:url" content="https://os-core-interface.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ibrahim Elghandour, front-end developer in Riyadh">
+  <meta property="og:description" content="A practice project for learning Three.js and GSAP: a glass page that bends its own headlines.">
+  <meta property="og:image" content="https://os-core-interface.vercel.app/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The name Ibrahim Elghandour in giant letters, bent by a ring of clear glass.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=Alexandria:wght@400..800&display=swap">
+  <!-- Inline so it paints before any script or stylesheet arrives. Opened by splash.ts. -->
+  <style>
+    @property --hole { syntax: '<length>'; inherits: false; initial-value: 0px; }
+    #splash { position: fixed; inset: 0; z-index: 100; animation: splash-off 0s 10s forwards; }
+    #splash i {
+      position: absolute; inset: 0; --hole: 0px;
+      -webkit-mask: radial-gradient(circle, transparent var(--hole), #000 calc(var(--hole) + 1px));
+      mask: radial-gradient(circle, transparent var(--hole), #000 calc(var(--hole) + 1px));
+    }
+    #splash i:nth-child(1) { background: #ff3d7f; transition-delay: 0.26s; }
+    #splash i:nth-child(2) { background: #ffc247; transition-delay: 0.13s; }
+    #splash i:nth-child(3) { background: #1d3fd8; }
+    #splash .lens {
+      position: absolute; left: 50%; top: 50%; width: min(46vw, 15rem); aspect-ratio: 1;
+      margin: calc(min(46vw, 15rem) / -2);
+      display: grid; place-items: center;
+      font: 700 1.6rem/1 'Familjen Grotesk', Alexandria, system-ui, sans-serif; letter-spacing: -0.04em; color: #fff;
+    }
+    #splash .lens::before {
+      content: ''; position: absolute; inset: 0; border-radius: 46% 54% 58% 42% / 52% 44% 56% 48%;
+      background: radial-gradient(circle at 32% 22%, rgb(255 255 255 / 0.75), transparent 20%),
+        radial-gradient(circle at 70% 82%, rgb(255 61 127 / 0.45), transparent 42%),
+        radial-gradient(circle, transparent 52%, rgb(255 255 255 / 0.3) 71%);
+      box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.6), inset 9px 0 18px -6px #7fe3ff,
+        inset -9px 0 18px -6px #ff3d7f, inset 0 -9px 18px -6px #ffc247;
+      animation: splash-in 0.9s cubic-bezier(0.2, 1.5, 0.4, 1), splash-wobble 2.6s linear infinite;
+    }
+    #splash .lens span { position: relative; }
+    #splash.open { pointer-events: none; }
+    #splash.open i { --hole: 75vmax; transition-property: --hole; transition-duration: 0.95s; transition-timing-function: cubic-bezier(0.7, 0, 0.25, 1); }
+    #splash.open .lens { scale: 5; opacity: 0; transition: scale 0.7s cubic-bezier(0.6, 0, 0.8, 0.4), opacity 0.45s 0.12s; }
+    #splash.open .lens span { opacity: 0; transition: opacity 0.15s; }
+    @keyframes splash-in { from { scale: 0; } }
+    @keyframes splash-wobble {
+      33% { border-radius: 56% 44% 45% 55% / 45% 57% 43% 55%; }
+      66% { border-radius: 44% 56% 52% 48% / 57% 46% 54% 43%; }
+      to { rotate: 360deg; }
+    }
+    /* If the page never gets to open it, get out of the way. */
+    @keyframes splash-off { to { visibility: hidden; } }
+    @media (prefers-reduced-motion: reduce) {
+      #splash .lens::before { animation: none; }
+      #splash.open { opacity: 0; transition: opacity 0.4s; }
+      #splash.open i, #splash.open .lens { transition: none; --hole: 0px; scale: 1; opacity: 1; }
+    }
+  </style>
+  <noscript><style>#splash { display: none; }</style></noscript>
 </head>
 <body>
+  <div id="splash" aria-hidden="true">
+    <i></i><i></i><i></i>
+    <div class="lens"><span>Ibrahim</span></div>
+  </div>
+  <script>
+    // The splash speaks the page's language before the app has loaded.
+    if (/^\/ar\b/.test(location.pathname)) {
+      document.documentElement.lang = 'ar';
+      document.documentElement.dir = 'rtl';
+      document.querySelector('#splash span').textContent = 'إبراهيم';
+    }
+  </script>
   <app-root></app-root>
 </body>
 </html>

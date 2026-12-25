@@ -1,170 +1,37 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
-
-:root {
-  /* Ultra-Premium Palette */
-  --bg-color: #050505;
-  --bg-secondary: #0f172a;
-  --text-primary: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.6);
-  --accent-cyan: #22d3ee;
-  --accent-purple: #9333ea;
-  --accent-slate: #334155;
-  
-  /* Gradients */
-  --grad-main: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-purple) 100%);
-  --grad-text: linear-gradient(to right, #ffffff, var(--accent-cyan), #ffffff);
-  
-  /* Professional Glass */
-  --glass-bg: rgba(15, 23, 42, 0.4);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-blur: blur(20px);
-  
-  --container-max: 1300px;
-  --section-padding: 8rem 2rem;
-}
-
-* {
-  margin: 0;
-  padding: 0;
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
-
-html, body {
-  background-color: var(--bg-color);
-  color: var(--text-primary);
-  font-family: 'Inter', sans-serif;
-  overflow-x: hidden;
-  scroll-behavior: smooth;
-  height: 100%;
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Page Texture Overlay */
-body::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  opacity: 0.03;
-  pointer-events: none;
-  z-index: 9999;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
-h1, h2, h3, h4, .font-heading {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 900;
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-  text-transform: uppercase;
+/* Which side reading starts from, for the few things CSS has no logical form of. */
+html {
+  --start: left;
+  --flip: 1;
 }
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 4px;
+html[dir='rtl'] {
+  --start: right;
+  --flip: -1;
 }
-::-webkit-scrollbar-track {
-  background: var(--bg-color);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--accent-slate);
-  border-radius: 10px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-cyan);
-}
-
-/* Utility Classes */
-.glass {
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  border-radius: 1rem;
-  box-shadow: 
-    0 10px 30px -10px rgba(0,0,0,0.5),
-    inset 0 1px 1px 0 rgba(255,255,255,0.05);
-}
-
-.text-gradient {
-  background: var(--grad-text);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: shine 5s linear infinite;
-}
-
-@keyframes shine {
-  to { background-position: 200% center; }
-}
-
-.container {
-  max-width: var(--container-max);
-  margin: 0 auto;
-  width: 100%;
-}
-
-/* Custom Cursor */
-.custom-cursor {
-  position: fixed;
-  width: 8px;
-  height: 8px;
-  background: var(--accent-cyan);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 10002;
-  transition: transform 0.1s ease-out;
-  display: none;
-}
-
-.cursor-follower {
-  position: fixed;
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--accent-cyan);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 10001;
-  opacity: 0.4;
-  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.cursor-label {
-  font-family: 'Outfit';
-  font-size: 0.5rem;
-  letter-spacing: 0.1em;
-  color: var(--accent-cyan);
-  opacity: 0;
-  pointer-events: none;
-  font-weight: 900;
-  text-transform: uppercase;
-}
-
-@media (pointer: fine) {
-  * { cursor: none !important; }
-  .custom-cursor, .cursor-follower { display: block; }
-}
-
-section {
-  min-height: 100vh;
-  padding: var(--section-padding);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  position: relative;
-  z-index: 1;
-}
-
-.section-label {
-  font-family: 'Outfit';
-  font-size: 0.75rem;
-  letter-spacing: 0.5em;
-  color: var(--accent-cyan);
-  margin-bottom: 2rem;
-  display: block;
+/* Arabic letters join up. Any tracking tears them apart. */
+html[lang='ar'] * {
+  letter-spacing: 0 !important;
 }
