@@ -59,9 +59,9 @@ export const PROJECTS: Record<
   },
   feloos: {
     title: 'Feloos',
-    image: '/projects/feloos.png',
-    width: 1200,
-    height: 588,
+    image: '/projects/feloos.webp',
+    width: 1920,
+    height: 941,
     code: 'https://github.com/ibmael/feloos',
     art: 'network',
   },
@@ -228,7 +228,7 @@ export const EN: Profile = {
         'Budgets, savings goals and a home screen widget',
         'Android builds made on GitHub Actions',
       ],
-      alt: 'Four Feloos screens: the month at a glance, transactions, budgets and adding an expense.',
+      alt: 'Four Feloos screens: home, adding an expense, choosing a currency, and home in dark mode.',
       hint: 'Click the network to send a notification through it.',
     },
     {
